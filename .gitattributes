@@ -1,0 +1,2 @@
+# Preserve the exact bytes covered by VQE_ZM/SHA256SUMS on every platform.
+VQE_ZM/** -text
