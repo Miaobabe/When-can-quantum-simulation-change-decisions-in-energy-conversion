@@ -1,0 +1,7 @@
+{
+  "analytic_dimer_eV": -0.8284271247461903,
+  "casci_dimer_eV": -0.82842712474619,
+  "vqe_dimer_eV": -0.8284271247461905,
+  "full_fock_JW_hamiltonian_and_gate_checks": "passed",
+  "analytic_gradient_check": "passed"
+}

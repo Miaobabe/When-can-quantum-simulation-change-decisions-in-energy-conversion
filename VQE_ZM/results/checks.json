@@ -1,0 +1,15 @@
+{
+  "table3_point_values": 59,
+  "table3_interval_endpoints_compared": 6,
+  "calibrated_intervals_source": "bootstrap rerun",
+  "other_numeric_checks": 38,
+  "example1_measured_vs_full_model_abs_meV": 0.3813748628415041,
+  "example1_mean_interval_halfwidth_meV": 0.03588279578150377,
+  "error_over_halfwidth": 10.628348614855938,
+  "example1_nominal_minus_stored_QCIS_meV": 0.1040851199431927,
+  "example1_stored_QCIS_minus_measured_meV": 0.281830906122849,
+  "example2_shots_multiplier": 23.49897203326064,
+  "example2_extrapolated_final_shots": 1127950.6575965106,
+  "example2_interval_endpoints_recomputed": 68,
+  "example1_max_bootstrap_endpoint_gap_meV": 0.002785244667066422
+}

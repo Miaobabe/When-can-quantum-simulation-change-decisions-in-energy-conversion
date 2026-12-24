@@ -1,0 +1,6 @@
+panel,quantity,value,unit
+A,Example 1 absolute error,0.3813748628415041,meV
+A,Example 2 reduction shift,9.284995244444907,meV
+A,Example 2 training shortfall,19.016841735618073,meV
+A,Example 2 raw standard error,63.79407159731587,meV
+C,Physical qubits per experiment,4,qubits

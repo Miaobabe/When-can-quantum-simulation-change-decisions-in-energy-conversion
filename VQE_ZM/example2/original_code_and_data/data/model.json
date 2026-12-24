@@ -1,0 +1,13 @@
+{
+  "frozen": -13.8,
+  "eps_d": 1.2,
+  "eps_p": -1.9,
+  "U_d": 2.5,
+  "U_p": 1.1,
+  "t": {
+    "untreated_initial": 1.4751287859656839,
+    "untreated_displaced": 0.7946430962042909,
+    "treated_initial": 1.403410652418098,
+    "treated_displaced": 0.7619900151408914
+  }
+}

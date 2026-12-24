@@ -1,0 +1,7 @@
+example,column,bound,value_meV,printed_meV,method,check
+2,raw,lower,-79.82565141591556,-79.8,normal from counts,pass
+2,raw,upper,170.24710924556265,170.2,normal from counts,pass
+2,pre,lower,-62.39814019653123,-62.4,bootstrap rerun,pass
+2,pre,upper,202.62182471661222,202.6,bootstrap rerun,pass
+2,post,lower,-80.41671583244766,-80.4,bootstrap rerun,pass
+2,post,upper,193.31867867803493,193.3,bootstrap rerun,pass

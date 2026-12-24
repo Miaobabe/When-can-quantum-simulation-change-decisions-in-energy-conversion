@@ -1,0 +1,4 @@
+# Historical optimizer replay. Use a separate environment for this optional step.
+numpy==2.3.5
+scipy==1.17.0
+threadpoolctl==3.6.0

@@ -1,0 +1,166 @@
+[
+  {
+    "source_member": "SOEC_4Q/calibrations/gd_qc1_20261125T080824240168Z.json",
+    "source_sha256": "e13ca2809cc8db934bbd74a25f1464999c3e4a886b6a8b32de5644265347d784",
+    "computerId": "gd_qc1",
+    "qubits_length": 66,
+    "calibrationTime": "2026-11-25 15:39:53",
+    "couplers": {
+      "G107": [
+        "Q58",
+        "Q64"
+      ],
+      "G108": [
+        "Q64",
+        "Q59"
+      ],
+      "G109": [
+        "Q59",
+        "Q65"
+      ]
+    },
+    "quantities": {
+      "qubit/singleQubit/gate error": {
+        "unit": "%",
+        "update_time": "2026-11-24 18:50:23",
+        "values": {
+          "Q58": 0.19,
+          "Q64": 0.15,
+          "Q59": 0.2,
+          "Q65": 0.11
+        }
+      },
+      "qubit/relatime/T1": {
+        "unit": "us",
+        "update_time": "2026-11-04 15:48:38",
+        "values": {
+          "Q58": 20.76,
+          "Q64": 33.9369,
+          "Q59": 13.4976,
+          "Q65": 17.9305
+        }
+      },
+      "qubit/relatime/T2": {
+        "unit": "us",
+        "update_time": "2026-11-16 11:24:53",
+        "values": {
+          "Q58": 28.5114,
+          "Q64": 12.3621,
+          "Q59": 2.8667,
+          "Q65": 17.2334
+        }
+      },
+      "twoQubitGate/czGate/gate error": {
+        "unit": "%",
+        "update_time": "2026-11-25 14:52:21",
+        "values": {
+          "G107": 2.94,
+          "G108": 0.73,
+          "G109": 1.51
+        }
+      },
+      "readout/readoutArray/|0> readout fidelity": {
+        "unit": "",
+        "update_time": "2026-11-25 15:34:54",
+        "values": {
+          "Q58": 0.947,
+          "Q64": 0.9895,
+          "Q59": 0.9755,
+          "Q65": 0.9905
+        }
+      },
+      "readout/readoutArray/|1> readout fidelity": {
+        "unit": "",
+        "update_time": "2026-11-25 15:34:54",
+        "values": {
+          "Q58": 0.93,
+          "Q64": 0.9755,
+          "Q59": 0.927,
+          "Q65": 0.981
+        }
+      }
+    }
+  },
+  {
+    "source_member": "SOEC_4Q/runs/default_four_geometry_paired_20261126/session1/hardware/hardware/20261126T090321397300Z.json",
+    "source_sha256": "1e70d54b0b1bbc0d18437d49adf45c96523dc561f0abd9b80f71b2a5a497a35a",
+    "computerId": "gd_qc1",
+    "qubits_length": 66,
+    "calibrationTime": "2026-11-26 15:31:51",
+    "couplers": {
+      "G107": [
+        "Q58",
+        "Q64"
+      ],
+      "G108": [
+        "Q64",
+        "Q59"
+      ],
+      "G109": [
+        "Q59",
+        "Q65"
+      ]
+    },
+    "quantities": {
+      "qubit/singleQubit/gate error": {
+        "unit": "%",
+        "update_time": "2026-11-24 18:50:23",
+        "values": {
+          "Q58": 0.19,
+          "Q64": 0.15,
+          "Q59": 0.2,
+          "Q65": 0.11
+        }
+      },
+      "qubit/relatime/T1": {
+        "unit": "us",
+        "update_time": "2026-11-04 15:48:38",
+        "values": {
+          "Q58": 20.76,
+          "Q64": 33.9369,
+          "Q59": 13.4976,
+          "Q65": 17.9305
+        }
+      },
+      "qubit/relatime/T2": {
+        "unit": "us",
+        "update_time": "2026-11-16 11:24:53",
+        "values": {
+          "Q58": 28.5114,
+          "Q64": 12.3621,
+          "Q59": 2.8667,
+          "Q65": 17.2334
+        }
+      },
+      "twoQubitGate/czGate/gate error": {
+        "unit": "%",
+        "update_time": "2026-11-25 14:52:21",
+        "values": {
+          "G107": 2.94,
+          "G108": 0.73,
+          "G109": 1.51
+        }
+      },
+      "readout/readoutArray/|0> readout fidelity": {
+        "unit": "",
+        "update_time": "2026-11-26 15:31:08",
+        "values": {
+          "Q58": 0.9469,
+          "Q64": 0.9862,
+          "Q59": 0.9774,
+          "Q65": 0.9883
+        }
+      },
+      "readout/readoutArray/|1> readout fidelity": {
+        "unit": "",
+        "update_time": "2026-11-26 15:31:08",
+        "values": {
+          "Q58": 0.9271,
+          "Q64": 0.9514,
+          "Q59": 0.935,
+          "Q65": 0.9558
+        }
+      }
+    }
+  }
+]

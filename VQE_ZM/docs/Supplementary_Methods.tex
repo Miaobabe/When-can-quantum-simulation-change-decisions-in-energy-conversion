@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs}
+\usepackage[margin=20mm,top=21mm,bottom=20mm,headheight=14pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily Quantum simulation in energy conversion}
+\rhead{\small\sffamily Supplementary Methods}
+\lfoot{\small\sffamily Supplement to Equations (5) and (6) and Table 3}
+\rfoot{\small\sffamily S\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\main}[1]{{\Large\bfseries #1}\par\nobreak}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\cx}{\mathrm{CX}}\newcommand{\cz}{\mathrm{CZ}}
+\newcommand{\meV}{\,\mathrm{meV}}\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\rg}{\,\mathrm{rad}}
+\newcommand{\proc}{\texttt{gd\_qc1}}
+\renewcommand{\arraystretch}{1.11}
+\begin{document}
+\fontsize{10.1}{11.8}\selectfont
+\main{S1. Measuring the projected Hamiltonian in example 1}
+Both experiments used qubits $q_0,\ldots,q_3$ on the chain Q58--Q64--Q59--Q65 of the QuantumCTek processor \proc. In example~1 the location of a single excitation labels one of four orthonormal 16-electron states. In the order $q_3q_2q_1q_0$, the labels $e_1,\ldots,e_4$ are $0001$, $0010$, $0100$ and $1000$.
+
+\sub{State preparation and pair measurements}
+Starting from $\ket{0000}$, we applied $X$ to $q_0$ followed by $G_{12}(\pi/4)$, $G_{23}(\alpha)$ and $G_{34}(\beta)$. The subscripts refer to the labels $e_i$. On amplitudes $(x_i,x_j)$, $G_{ij}(u)$ acts as $(x_i\cos u-x_j\sin u,\, x_i\sin u+x_j\cos u)$. The prepared state was
+\[
+ \ket b=\frac{1}{\sqrt{2}}\left(\ket{e_1}+\sum_{j=2}^{4}\tau_j\ket{e_j}\right),\qquad
+ (\tau_2,\tau_3,\tau_4)=(\cos\alpha,\,\sin\alpha\cos\beta,\,\sin\alpha\sin\beta).
+\]
+Each $G$ used two controlled-$Z$ gates. We measured populations directly (six controlled-$Z$ gates) and each adjacent pair separately by appending $G_{ij}(-\pi/4)$ (eight controlled-$Z$ gates). For the stretched SrO geometry we also repeated the $(1,2)$ measurement with $R_z(\pi)$ on Q58 immediately before the analysis rotation. The phase reversal changes the sign of the interference term. Both phase settings use the angle pair documented in S3.
+
+\sub{From counts to Equation (5)}
+Before and after each run, we prepared all 16 bit strings with 4,000 shots per string. Column $x$ of each response matrix gives the observed distribution for input $x$. For each geometry and setting we pooled four blocks of 2,000 shots. We solved $[(A_{\mathrm{pre}}+A_{\mathrm{post}})/2]p=f$ for the corrected weights $p$, where $f$ contains the 16 observed frequencies and the two $A$ matrices describe the readout. We then divided the four one-excitation weights by their sum.
+
+Let $z_i$ denote these normalised weights for the population circuit and $w=z_2+z_3+z_4$. For a pair measurement let $c_{ij}=p_i^{(ij)}-p_j^{(ij)}$ be the corresponding difference of normalised weights. For the stretched SrO geometry we used $c_{12}=(c_{12}^{+}-c_{12}^{-})/2$, with $+$ denoting the unflipped probe and $-$ the phase-reversed circuit. Since $K$ is real and tridiagonal, the three adjacent pairs suffice. The estimates were
+\[
+ \widehat M_{11}=K_{11},\qquad
+ \widehat M_{12}=\frac{K_{12}c_{12}}{2\sqrt{z_1w}},\qquad
+ \widehat M_{22}=\frac{\sum_{i=2}^{4}K_{ii}z_i+K_{23}c_{23}+K_{34}c_{34}}{w}.
+\]
+The lower eigenvalue of $\widehat M$ gives the energy. If all settings use the same noiseless preparation, $z_1=w=1/2$, $z_j=\tau_j^2/2$ for $j>1$, $c_{12}=\tau_2$, $c_{23}=\tau_2\tau_3$ and $c_{34}=\tau_3\tau_4$, which recovers Equation~(5). The stretched SrO data combine two preparations (S3).
+
+\sub{Energies before the second optimisation}
+Before retraining, the stretched SrO geometry had $(\alpha,\beta)=(0.84,0.89)\rg$. In the order of Table~3, the measured energies before retraining were $-23.525895$, $-22.912870$, $-23.478206$ and $-22.926383\eV$. Using unrounded energies, the contrast was $61.202\meV$, compared with $60.581\meV$ in the noiseless evaluation at the nominal angles. These four energies are archived hardware estimates. The export retains the scores and angles for this round. Its per-circuit histograms are unavailable. The final mean uses the subsequent three runs.
+
+\sub{Final runs and outcomes outside the encoded subspace}
+Each of four blocks contained four settings for each of the first three geometries and five for stretched SrO. This gives $4(4+4+4+5)=68$ circuits and 136,000 shots per run at the original circuit depth. The three runs on 29 November 2026 shared the calibration label \mbox{\texttt{2026-11-29 16:52:35}}. The job log identifies all 204 original-depth endpoint jobs and 96 readout calibration jobs by their platform identifiers and UTC timestamps.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}crrr@{}}
+\toprule
+Run & Endpoint records (UTC) & Outside the four states & Fraction & Contrast (meV)\\
+\midrule
+1 & 14:49:14--14:51:57 & 77,030 & 56.64\% & 60.753\\
+2 & 15:08:32--15:15:05 & 77,221 & 56.78\% & 60.782\\
+3 & 15:17:31--15:23:41 & 78,271 & 57.55\% & 60.765\\
+\midrule
+All & --- & 232,522 & 56.99\% & 60.767\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The fraction uses all 408,000 raw endpoint shots across all measurement settings and includes readout errors. It cannot be interpreted as a physical leakage rate. The 95\% Student interval for the equally weighted mean, $[60.731,60.802]\meV$, describes repeatability within one calibration cycle.
+\newpage
+\main{S2. The two-orbital circuit in example 2}
+Qubits $q_0,q_1,q_2,q_3$ on Q58, Q64, Q59 and Q65 encode the occupations $(d\!\uparrow,p\!\uparrow,p\!\downarrow,d\!\downarrow)$, respectively. In this example the archived strings are ordered as $q_0q_1q_2q_3$. Starting from $\ket{0000}$, we applied the following gates from left to right.
+\[
+ R_y^{(1)}(\theta)\ \longrightarrow\ \cx_{1\to2}\ \longrightarrow\
+ R_y^{(1)}(\omega) R_y^{(2)}(\omega)\ \longrightarrow\
+ \cx_{1\to0}\ \longrightarrow\ \cx_{2\to3}\ \longrightarrow\ X_0X_3 .
+\]
+We implemented each controlled-NOT gate as $H_t\,\cz_{ct}\,H_t$, with $H_t$ a Hadamard gate on the target. We measured $Z$ directly. Before readout in the $X$ basis we applied a Hadamard gate to each qubit. In the $Y$ basis we applied $R_z(-\pi/2)$ followed by a Hadamard gate to each qubit.
+
+\sub{Angles selected by feedback from the processor}
+In each sweep we fitted the energy as a Fourier series using three probes of $\theta$ and five of $\omega$. At each update we selected the minimum of the fitted curve on a grid of 4,096 angles. The table gives the final angles after three sweeps and their noiseless energies under Equation~(6).
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Geometry & $\theta$ (rad) & $\omega$ (rad) & Energy (eV)\\
+\midrule
+Bare film & $-3.09403925$ & $0.94033022$ & $-17.933165$\\
+Bare film, stretched & $-3.12932081$ & $0.59825251$ & $-17.023779$\\
+SrO-coated & $-3.10784508$ & $0.86209720$ & $-17.837823$\\
+SrO-coated, stretched & $-3.12625285$ & $0.65807776$ & $-16.979852$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The contrast at the full-precision processor angles is $51.416\meV$ without noise. The noiseless grid search gives $70.433\meV$. The raw measurements gave $45.2\meV$. For each block and basis we fitted a nonnegative 16-outcome distribution of unit sum by least squares against the calibration response. Separate fits with the pre-run and post-run matrices gave $75.9$ and $66.5\meV$, respectively. All 16 outcomes contributed.
+
+The 436 circuits used 1,000 shots each. They comprised 288 training circuits, 48 final measurements at the trained angles, 48 comparison measurements at earlier angles, 12 shared reference circuits, eight controls and 32 readout calibrations.
+
+\sub{Sampling uncertainty at fixed angles}
+The raw contrast had a standard error of $63.8\meV$ and a normal 95\% interval of $[-79.826,170.247]\meV$. For the corrected estimates we resampled each final and calibration histogram from its observed multinomial distribution, refitted the distributions and took the 2.5th and 97.5th percentiles across 500 replicates. The intervals were $[-62.398,202.622]\meV$ with the pre-run calibration and $[-80.417,193.319]\meV$ with the post-run calibration. Both intervals include zero. The resampling holds the trained angles fixed and therefore excludes variation across training runs.
+
+\sub{What the two circuits measure}
+In both examples the reported contrast is the stretching cost on the bare film minus that on the SrO-coated film. Only example~1 uses a single excitation to label each basis state. In example~2 the qubits encode spin-orbital occupations, and the initial state after the preparation circuit at $(\theta,\omega)=(\pi,0)$ has both electrons on oxygen. The two circuits test different encodings and different sources of error.
+
+\sub{Readout checks for both examples}
+The calibration circuits allow a direct check of the recorded bits. For each qubit we calculated the fraction of measurements in which its recorded value matched the intended bit. We averaged equally over the 16 prepared strings and the pre-run and post-run calibrations. For example~1, we also averaged equally over the three runs.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Correct assignment & Q58 & Q64 & Q59 & Q65\\
+\midrule
+Example 1 & 94.83\% & 96.95\% & 91.30\% & 97.61\% \\
+Example 2 & 94.98\% & 96.86\% & 94.90\% & 97.65\% \\
+\bottomrule
+\end{tabular*}
+\end{center}
+These fractions include errors in preparing the calibration states. They cannot isolate the intrinsic readout fidelity of each qubit.
+
+\newpage
+\main{S3. Circuit audit and device records}
+\sub{Two preparations in the stretched SrO estimate}
+For stretched SrO in example~1 the settings used to measure $z_i$, $c_{23}$ and $c_{34}$ specify $(\alpha,\beta)=(0.20,0.54)\rg$. The two phase settings for $c_{12}$ have the same labels, but the stored native gate instructions (QCIS) encode $(0.31,0.18)\rg$. This affects $2\times4\times3=24$ of the 204 original-depth endpoint circuits, or 48,000 shots. In a noiseless replay the off-diagonal entry is therefore $K_{12}\cos(0.31)$, while the diagonal term $\widehat M_{22}$ uses $\tau(0.20,0.54)$. The resulting estimator no longer represents the projection in Equation~(5) for one common prepared state.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+Evaluation of example 1 & Stretched SrO (eV) & Difference (meV)\\
+\midrule
+Nominal angles, without noise (Table 3) & $-22.926837676$ & 61.152470\\
+Archived gate instructions, without noise & $-22.926733591$ & 61.048385\\
+Recorded counts, mean of three runs & $-22.925967198$ & 60.766554\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first two rows differ by $0.104\meV$. The measured mean falls $0.282\meV$ below the replay of the stored circuits. The statistical intervals omit this systematic change of preparation. A separate control used a single left-pair setting at the nominal angles, with 64 circuits and 32,000 shots. It gave $60.384\meV$ and was excluded from the three-run mean. A direct test of the intended two-phase protocol would require new measurements with both probes at $(0.20,0.54)\rg$.
+
+\sub{Four qubits on the processor}
+The device configurations dated 25 and 26 November 2026 list 66 physical qubits on \proc. Both experiments used the same four-qubit chain. The following entries describe the dated device snapshots. The platform updated different parameters on different days.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Device quantity & Q58 & Q64 & Q59 & Q65 & Last update in export\\
+\midrule
+Single-qubit gate error (\%) & 0.19 & 0.15 & 0.20 & 0.11 & 24 Nov\\
+$T_1$ ($\mu$s) & 20.7600 & 33.9369 & 13.4976 & 17.9305 & 4 Nov\\
+$T_2$ ($\mu$s) & 28.5114 & 12.3621 & 2.8667 & 17.2334 & 16 Nov\\
+Readout $F_0$, 25 Nov & .9470 & .9895 & .9755 & .9905 & 25 Nov\\
+Readout $F_1$, 25 Nov & .9300 & .9755 & .9270 & .9810 & 25 Nov\\
+Readout $F_0$, 26 Nov & .9469 & .9862 & .9774 & .9883 & 26 Nov\\
+Readout $F_1$, 26 Nov & .9271 & .9514 & .9350 & .9558 & 26 Nov\\
+\bottomrule
+\end{tabular}
+\end{center}
+The recorded controlled-$Z$ errors were 2.94\% on Q58--Q64, 0.73\% on Q64--Q59 and 1.51\% on Q59--Q65 (updated 25 November). $F_b$ is the platform's reported fidelity for reading the prepared bit $b$. No device snapshot from either production acquisition provides simultaneous gate fidelities and coherence times. The assignment rates in S2 use the actual calibration circuits from each experiment.
+\sub{Dates, identifiers and timing}
+For example~1, the three final acquisitions ran on 29 November 2026. All three share the platform calibration tag \texttt{2026-11-29 16:52:35}, exported without a time-zone label. The run table in S1 gives the UTC times for the original-depth endpoints. The index \texttt{example1\_job\_ids.csv} also covers the bracketing readout calibrations, folded circuits and controls. Distinct job identifiers are stored as strings to preserve their digits. The archive for example~2, dated 21 November 2026, contains all 436 circuit histograms and the local setting identifiers. The export omits production job identifiers, the exact acquisition date and the platform calibration-cycle label. The recorded connectivity check is a separate job.
+\par Job timestamps include gaps between submissions. Processor execution time and total classical preparation time are unavailable. For the four geometries in example~1 the offline log records 0.780\,s for building the compressed models using previously trained starting states, or 1.334\,s including the exact reference calculations. These times exclude the original 168-angle optimisation.
+
+\sub{Checks on the recorded counts}
+For example~1 the $Z$-basis subset alone had 47,520 outcomes outside the four states in 96,000 shots (49.50\%). The all-setting rate in S1 excludes calibrations, folded circuits and controls. An independent bootstrap with 5,000 draws per run recovered the reported interval endpoints to within $0.003\meV$. For example~2 the original 500-draw analysis reproduced both calibrated intervals in S2 at the printed precision. The accompanying archive lists the job identifiers, circuit discrepancies and replay commands.
+\end{document}

@@ -1,0 +1,134 @@
+{
+  "energy_means": [
+    {
+      "geometry": "untreated_initial",
+      "variant": "old",
+      "energy_eV": -16.632382778330623,
+      "shot_se_eV": 0.03748613152530297,
+      "sector_violation": 0.275,
+      "ideal_at_params_eV": -17.742211631218403,
+      "exact_ground_eV": -17.960382324774635,
+      "reference_minus_state_eV": 0.3305506590253513
+    },
+    {
+      "geometry": "untreated_initial",
+      "variant": "new",
+      "energy_eV": -16.650241829425376,
+      "shot_se_eV": 0.035158028467946294,
+      "sector_violation": 0.28775000000000006,
+      "ideal_at_params_eV": -17.93316536625377,
+      "exact_ground_eV": -17.960382324774635,
+      "reference_minus_state_eV": 0.34840971012010424
+    },
+    {
+      "geometry": "untreated_displaced",
+      "variant": "old",
+      "energy_eV": -16.087914932297043,
+      "shot_se_eV": 0.029126733198799378,
+      "sector_violation": 0.28775,
+      "ideal_at_params_eV": -16.959428021605586,
+      "exact_ground_eV": -17.031490096195125,
+      "reference_minus_state_eV": -0.20932390860233596
+    },
+    {
+      "geometry": "untreated_displaced",
+      "variant": "new",
+      "energy_eV": -16.07479347456012,
+      "shot_se_eV": 0.028012204367707606,
+      "sector_violation": 0.29525,
+      "ideal_at_params_eV": -17.023778501805722,
+      "exact_ground_eV": -17.031490096195125,
+      "reference_minus_state_eV": -0.22244536633925982
+    },
+    {
+      "geometry": "treated_initial",
+      "variant": "old",
+      "energy_eV": -16.60550792471841,
+      "shot_se_eV": 0.03469692969314987,
+      "sector_violation": 0.28025,
+      "ideal_at_params_eV": -17.8095438677448,
+      "exact_ground_eV": -17.852493104196533,
+      "reference_minus_state_eV": 0.3041599028145878
+    },
+    {
+      "geometry": "treated_initial",
+      "variant": "new",
+      "energy_eV": -16.528086777851172,
+      "shot_se_eV": 0.034817287996191305,
+      "sector_violation": 0.30575,
+      "ideal_at_params_eV": -17.837822590159966,
+      "exact_ground_eV": -17.852493104196533,
+      "reference_minus_state_eV": 0.22673875594734927
+    },
+    {
+      "geometry": "treated_displaced",
+      "variant": "old",
+      "energy_eV": -16.000185548041845,
+      "shot_se_eV": 0.0285752482295217,
+      "sector_violation": 0.31375,
+      "ideal_at_params_eV": -16.958355807124075,
+      "exact_ground_eV": -16.994033799682363,
+      "reference_minus_state_eV": -0.2968328845603554
+    },
+    {
+      "geometry": "treated_displaced",
+      "variant": "new",
+      "energy_eV": -15.997849151900743,
+      "shot_se_eV": 0.028925239294819986,
+      "sector_violation": 0.30425,
+      "ideal_at_params_eV": -16.979851808041637,
+      "exact_ground_eV": -16.994033799682363,
+      "reference_minus_state_eV": -0.2991692807014603
+    }
+  ],
+  "gain": {
+    "mean_eV": -0.0187549874126286,
+    "shot_se_eV": 0.02283593926801565,
+    "shot_one_sided95_lower_eV": -0.05631676494246769,
+    "block_one_sided95_lower_eV": -0.06724144029561732
+  },
+  "contrasts": {
+    "old": {
+      "measured_eV": -0.06085453064298596,
+      "shot_se_eV": 0.0653758241636503,
+      "shot95_eV": [
+        -0.18899114600374053,
+        0.06728208471776861
+      ],
+      "block_t95_eV": [
+        -0.1989191687743098,
+        0.07721010748833787
+      ],
+      "ideal_at_locked_eV": -0.0684044510079076,
+      "exact_ground_eV": 0.07043292406534007,
+      "matched_residual_eV": 0.007549920364921636,
+      "residual_conservative95_eV": [
+        -0.1305147177664022,
+        0.14561455849624547
+      ],
+      "block_heterogeneity_Q": 1.319655214429321,
+      "block_heterogeneity_p": 0.7244711271315154
+    },
+    "new": {
+      "measured_eV": 0.04521072891482447,
+      "shot_se_eV": 0.06379407159731587,
+      "shot95_eV": [
+        -0.07982565141591463,
+        0.17024710924556358
+      ],
+      "block_t95_eV": [
+        -0.159954738814873,
+        0.25037619664452193
+      ],
+      "ideal_at_locked_eV": 0.051416082329719615,
+      "exact_ground_eV": 0.07043292406534007,
+      "matched_residual_eV": -0.006205353414895143,
+      "residual_conservative95_eV": [
+        -0.2113708211445926,
+        0.19896011431480232
+      ],
+      "block_heterogeneity_Q": 2.975558288552868,
+      "block_heterogeneity_p": 0.3954089792704244
+    }
+  }
+}

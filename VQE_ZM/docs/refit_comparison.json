@@ -1,0 +1,42 @@
+{
+  "treated_IS_solver.json": {
+    "angles": {
+      "entries": 168,
+      "max_abs_difference": 0.0
+    },
+    "trace_eV": {
+      "entries": 641,
+      "max_abs_difference": 0.0
+    }
+  },
+  "treated_TS_solver.json": {
+    "angles": {
+      "entries": 168,
+      "max_abs_difference": 0.0
+    },
+    "trace_eV": {
+      "entries": 641,
+      "max_abs_difference": 0.0
+    }
+  },
+  "untreated_IS_solver.json": {
+    "angles": {
+      "entries": 168,
+      "max_abs_difference": 0.0
+    },
+    "trace_eV": {
+      "entries": 641,
+      "max_abs_difference": 0.0
+    }
+  },
+  "untreated_TS_solver.json": {
+    "angles": {
+      "entries": 168,
+      "max_abs_difference": 0.0
+    },
+    "trace_eV": {
+      "entries": 641,
+      "max_abs_difference": 0.0
+    }
+  }
+}

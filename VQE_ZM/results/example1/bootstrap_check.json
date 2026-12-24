@@ -1,0 +1,59 @@
+{
+  "replicates_per_session": 5000,
+  "seed_of_independent_check": 20261224,
+  "rng_class": "PCG64",
+  "sessions": [
+    {
+      "session": 1,
+      "native_contrast_meV": 60.753148537404655,
+      "valid_draws": 5000,
+      "independent_percentile_95_meV": [
+        60.68712160601617,
+        60.82065875922815
+      ],
+      "archive_percentile_95_meV": [
+        60.686648848014286,
+        60.820163073105135
+      ],
+      "independent_minus_archive_endpoints_meV": [
+        0.00047275800188373296,
+        0.0004956861230169807
+      ]
+    },
+    {
+      "session": 2,
+      "native_contrast_meV": 60.781851572603074,
+      "valid_draws": 5000,
+      "independent_percentile_95_meV": [
+        60.712259659214055,
+        60.85234035881797
+      ],
+      "archive_percentile_95_meV": [
+        60.71344420409758,
+        60.853173101071455
+      ],
+      "independent_minus_archive_endpoints_meV": [
+        -0.0011845448835217098,
+        -0.0008327422534861739
+      ]
+    },
+    {
+      "session": 3,
+      "native_contrast_meV": 60.76466176415707,
+      "valid_draws": 5000,
+      "independent_percentile_95_meV": [
+        60.698135811665125,
+        60.83738215406296
+      ],
+      "archive_percentile_95_meV": [
+        60.695727606480645,
+        60.83459690939589
+      ],
+      "independent_minus_archive_endpoints_meV": [
+        0.002408205184480039,
+        0.002785244667066422
+      ]
+    }
+  ],
+  "max_endpoint_deviation_meV": 0.002785244667066422
+}

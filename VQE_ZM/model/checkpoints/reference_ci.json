@@ -1,0 +1,82 @@
+{
+  "untreated_IS": {
+    "casci_eV": -23.526280062351262,
+    "casci_residual_eV": 2.0046737081885055e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.2587565329999961,
+    "total_elapsed_s": 0.40294710800003486
+  },
+  "untreated_TS": {
+    "casci_eV": -22.913394822890133,
+    "casci_residual_eV": 8.974479498505677e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.16815495200012265,
+    "total_elapsed_s": 0.3069377990000248
+  },
+  "untreated_D0358": {
+    "casci_eV": -22.91501992031743,
+    "casci_residual_eV": 8.123242055465207e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.13981486199986648,
+    "total_elapsed_s": 0.28387538099991616
+  },
+  "untreated_D0359": {
+    "casci_eV": -22.914205887355884,
+    "casci_residual_eV": 8.558685883972248e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.14694838999980675,
+    "total_elapsed_s": 0.2887502459998359
+  },
+  "untreated_D0361": {
+    "casci_eV": -22.912586715542748,
+    "casci_residual_eV": 9.342265653090375e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.14039094899999327,
+    "total_elapsed_s": 0.2834793639999589
+  },
+  "treated_IS": {
+    "casci_eV": -23.478647933134717,
+    "casci_residual_eV": 1.976252143787551e-11,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.17014077399994676,
+    "total_elapsed_s": 0.29473867599995174
+  },
+  "treated_TS": {
+    "casci_eV": -22.926910622494482,
+    "casci_residual_eV": 5.45290194188599e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.18285199299998567,
+    "total_elapsed_s": 0.32946750900009647
+  },
+  "treated_D0358": {
+    "casci_eV": -22.928378437253137,
+    "casci_residual_eV": 5.398710743610731e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.14420113799997125,
+    "total_elapsed_s": 0.2843918239998402
+  },
+  "treated_D0359": {
+    "casci_eV": -22.927643197982228,
+    "casci_residual_eV": 5.424962885940437e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.1459594670000115,
+    "total_elapsed_s": 0.2872995449999962
+  },
+  "treated_D0361": {
+    "casci_eV": -22.926180700607702,
+    "casci_residual_eV": 5.484545252352386e-12,
+    "matrix_nnz": 1025145,
+    "dimension": 27225,
+    "compressed_builds_elapsed_s": 0.13439549300005638,
+    "total_elapsed_s": 0.2748739730000125
+  }
+}

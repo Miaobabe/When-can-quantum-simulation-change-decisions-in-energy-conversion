@@ -1,0 +1,397 @@
+{
+  "provenance": {
+    "data_doi": "10.24435/materialscloud:7k-h3",
+    "study_doi": "10.1038/s41467-024-45824-9",
+    "license": "CC BY 4.0",
+    "source_description": "Two as-deposited author structures; xyz along orthogonal crystallographic a,b,c. +z points toward the upper surface. VESTA site indices are 1-based.",
+    "selection": "Select the uppermost CoO2 plane (Co within 0.35 A of maximal Co height), then the Co closest to fractional (0.25,0.25) in-plane. Enumerate the six closest oxygen atoms using in-plane minimum images. Name bonds by the sign of the largest Cartesian component, in the specified order.",
+    "ligand_direction_order": [
+      "+x",
+      "-x",
+      "+y",
+      "-y",
+      "-z",
+      "+z"
+    ],
+    "active_ligand": "+z apical lattice oxygen; selected as a candidate exchange coordinate.",
+    "orbital_interpretation": "Five model Co 3d and one bond-directed ligand O 2p-sigma orbital on each of the six explicit lattice oxygens. These are assigned valence basis functions; no self-consistent orbital coefficients or embedding integrals are supplied."
+  },
+  "untreated": {
+    "file": "sources/LSC.vesta",
+    "sha256": "488fe0b98840bab42a2fedc6caa64a3dfe6d3f6d532d2efcb258e8b434bc9d60",
+    "atom_counts": {
+      "Sr": 14,
+      "La": 10,
+      "Co": 20,
+      "O": 64
+    },
+    "number_of_atoms": 108,
+    "cell_lengths_A": [
+      7.633379,
+      7.633379,
+      40.250526
+    ],
+    "cell_angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cobalt": {
+      "vesta_index": 26,
+      "label": "Co2",
+      "fractional": [
+        0.248691,
+        0.249854,
+        0.692413
+      ]
+    },
+    "distance_to_seventh_oxygen_A": 4.207055772292601,
+    "ligands": [
+      {
+        "direction": "+x",
+        "vesta_index": 50,
+        "label": "O6",
+        "fractional": [
+          0.499907,
+          0.245399,
+          0.689768
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          1.917626938864,
+          -0.0340067034449999,
+          -0.10646264126999587
+        ],
+        "distance_A": 1.9208810026970162,
+        "unit_Co_to_O": [
+          0.9983059524101454,
+          -0.017703701268976437,
+          -0.055423860780817145
+        ]
+      },
+      {
+        "direction": "-x",
+        "vesta_index": 46,
+        "label": "O2",
+        "fractional": [
+          0.999974,
+          0.255627,
+          0.68744
+        ],
+        "image_shift_fractional": [
+          -1,
+          0,
+          0
+        ],
+        "vector_A": [
+          -1.8985511247429996,
+          0.044067496967,
+          -0.20016586579799575
+        ],
+        "distance_A": 1.909582334276924,
+        "unit_Co_to_O": [
+          -0.9942232344026677,
+          0.02307703426869334,
+          -0.10482180433125439
+        ]
+      },
+      {
+        "direction": "+y",
+        "vesta_index": 58,
+        "label": "O14",
+        "fractional": [
+          0.244477,
+          0.49977,
+          0.688507
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          -0.032167059105999964,
+          1.907703546164,
+          -0.1572185545559986
+        ],
+        "distance_A": 1.9144412275217297,
+        "unit_Co_to_O": [
+          -0.016802322601274452,
+          0.996480601618441,
+          -0.08212242418092937
+        ]
+      },
+      {
+        "direction": "-y",
+        "vesta_index": 54,
+        "label": "O10",
+        "fractional": [
+          0.255794,
+          0.999817,
+          0.688727
+        ],
+        "image_shift_fractional": [
+          0,
+          -1,
+          0
+        ],
+        "vector_A": [
+          0.054219891037000194,
+          -1.9086271850230003,
+          -0.14836343883599867
+        ],
+        "distance_A": 1.9151525364774813,
+        "unit_Co_to_O": [
+          0.028311003956231203,
+          -0.9965927771651636,
+          -0.07746820997813672
+        ]
+      },
+      {
+        "direction": "-z",
+        "vesta_index": 105,
+        "label": "O61",
+        "fractional": [
+          0.25371,
+          0.2494,
+          0.641618
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          0.03831192920099997,
+          -0.003465554065999864,
+          -2.044525468169997
+        ],
+        "distance_A": 2.0448873328327486,
+        "unit_Co_to_O": [
+          0.018735471918605456,
+          -0.0016947408350361725,
+          -0.9998230393152027
+        ]
+      },
+      {
+        "direction": "+z",
+        "vesta_index": 94,
+        "label": "O50",
+        "fractional": [
+          0.243817,
+          0.249823,
+          0.738645
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          -0.03720508924599992,
+          -0.0002366347490000248,
+          1.860862318032002
+        ],
+        "distance_A": 1.8612342252745202,
+        "unit_Co_to_O": [
+          -0.019989471900299063,
+          -0.00012713861898016766,
+          0.9998001824609349
+        ]
+      }
+    ]
+  },
+  "treated": {
+    "file": "sources/LSC_SrO.vesta",
+    "sha256": "88624cfc041fa9d16ae975efb9185e79049a82f156c2c36cdfdaff2d450496c6",
+    "atom_counts": {
+      "Sr": 22,
+      "La": 10,
+      "Co": 20,
+      "O": 72
+    },
+    "number_of_atoms": 124,
+    "cell_lengths_A": [
+      7.633379,
+      7.633379,
+      45.542297
+    ],
+    "cell_angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cobalt": {
+      "vesta_index": 31,
+      "label": "Co7",
+      "fractional": [
+        0.250748,
+        0.249961,
+        0.669352
+      ]
+    },
+    "distance_to_seventh_oxygen_A": 4.2259031159495795,
+    "ligands": [
+      {
+        "direction": "+x",
+        "vesta_index": 46,
+        "label": "O2",
+        "fractional": [
+          0.500133,
+          0.254915,
+          0.665232
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          1.903650221915,
+          0.037815759566000105,
+          -0.1876342636399955
+        ],
+        "distance_A": 1.9132487595606342,
+        "unit_Co_to_O": [
+          0.9949831209362244,
+          0.019765207935994827,
+          -0.09807102328036242
+        ]
+      },
+      {
+        "direction": "-x",
+        "vesta_index": 50,
+        "label": "O6",
+        "fractional": [
+          0.000129,
+          0.245676,
+          0.666613
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          -1.913069811601,
+          -0.03270902901499987,
+          -0.12474035148299707
+        ],
+        "distance_A": 1.9174113121410055,
+        "unit_Co_to_O": [
+          -0.9977357489691883,
+          -0.017058952770272622,
+          -0.06505664731043567
+        ]
+      },
+      {
+        "direction": "+y",
+        "vesta_index": 60,
+        "label": "O16",
+        "fractional": [
+          0.256093,
+          0.499911,
+          0.665756
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          0.04080041075499991,
+          1.90796308105,
+          -0.16377010001199693
+        ],
+        "distance_A": 1.9154133856234599,
+        "unit_Co_to_O": [
+          0.021301099314245175,
+          0.9961103411778471,
+          -0.08550117757409866
+        ]
+      },
+      {
+        "direction": "-y",
+        "vesta_index": 56,
+        "label": "O12",
+        "fractional": [
+          0.245739,
+          0.999914,
+          0.666043
+        ],
+        "image_shift_fractional": [
+          0,
+          -1,
+          0
+        ],
+        "vector_A": [
+          -0.0382355954110001,
+          -1.9087035188130002,
+          -0.15069946077299523
+        ],
+        "distance_A": 1.9150251724097087,
+        "unit_Co_to_O": [
+          -0.019966105909139355,
+          -0.9966989187986736,
+          -0.07869320097937278
+        ]
+      },
+      {
+        "direction": "-z",
+        "vesta_index": 104,
+        "label": "O60",
+        "fractional": [
+          0.246381,
+          0.249174,
+          0.625012
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          -0.03333496609300028,
+          -0.006007469272999864,
+          -2.019345448979997
+        ],
+        "distance_A": 2.019629508590057,
+        "unit_Co_to_O": [
+          -0.016505485759252984,
+          -0.002974540254758803,
+          -0.9998593506339397
+        ]
+      },
+      {
+        "direction": "+z",
+        "vesta_index": 99,
+        "label": "O55",
+        "fractional": [
+          0.252713,
+          0.250252,
+          0.710811
+        ],
+        "image_shift_fractional": [
+          0,
+          0,
+          0
+        ],
+        "vector_A": [
+          0.014999589734999957,
+          0.002221313288999891,
+          1.888138091323001
+        ],
+        "distance_A": 1.888198976228356,
+        "unit_Co_to_O": [
+          0.007943860749761326,
+          0.0011764190728653634,
+          0.9999677550374079
+        ]
+      }
+    ]
+  }
+}

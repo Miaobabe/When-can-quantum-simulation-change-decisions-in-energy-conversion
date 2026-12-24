@@ -1,0 +1,38 @@
+{
+  "model": {
+    "co_onsite_eV": [
+      1.2,
+      1.45,
+      -0.65,
+      -0.35,
+      0.05
+    ],
+    "o_onsite_eV": [
+      -2.2,
+      -2.2,
+      -2.2,
+      -2.2,
+      -2.35,
+      -1.9
+    ],
+    "U_co_eV": 2.5,
+    "U_o_eV": 1.1,
+    "t_pd_eV": 1.3,
+    "t_pp_eV": 0.18,
+    "r0_A": 1.93,
+    "radial_power_pd": 3.5,
+    "radial_power_pp": 2.0,
+    "displacement_A": 0.36,
+    "nalpha": 8,
+    "nbeta": 8
+  },
+  "vqe": {
+    "layers": 2,
+    "maxiter": 640,
+    "seed": 19
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "note": "IS = published coordinates; TS label = displaced proxy, not a stationary saddle."
+}

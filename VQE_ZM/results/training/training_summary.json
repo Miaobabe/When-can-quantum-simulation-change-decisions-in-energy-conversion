@@ -1,0 +1,60 @@
+{
+  "scope": "Archived score replay, without per-circuit training or early endpoint histograms.",
+  "four_state_ground_contrast_meV": 61.123845037045044,
+  "geometry_order": [
+    "untreated_IS",
+    "untreated_TS",
+    "treated_IS",
+    "treated_TS"
+  ],
+  "searches": {
+    "initial": {
+      "scored_candidate_count": 76,
+      "selected_angles_rad": {
+        "untreated_IS": [
+          0.14,
+          0.32999999999999996
+        ],
+        "untreated_TS": [
+          0.14,
+          0.32999999999999996
+        ],
+        "treated_IS": [
+          0.0,
+          0.18
+        ],
+        "treated_TS": [
+          0.84,
+          0.89
+        ]
+      },
+      "archived_session4_contrast_meV": 61.20162883937397,
+      "nominal_ideal_contrast_meV": 60.5808344401062,
+      "nominal_ideal_stretched_SrO_excess_meV": 0.6111175159198012
+    },
+    "retraining": {
+      "scored_candidate_count": 19,
+      "selected_angles_rad": {
+        "untreated_IS": [
+          0.14,
+          0.32999999999999996
+        ],
+        "untreated_TS": [
+          0.14,
+          0.32999999999999996
+        ],
+        "treated_IS": [
+          0.0,
+          0.18
+        ],
+        "treated_TS": [
+          0.2,
+          0.54
+        ]
+      },
+      "archived_session4_contrast_meV": 60.73421183427641,
+      "nominal_ideal_contrast_meV": 61.15246998411905,
+      "nominal_ideal_stretched_SrO_excess_meV": 0.039481971906951685
+    }
+  }
+}
