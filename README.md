@@ -1,44 +1,50 @@
 # When can quantum simulation change decisions in energy conversion?
 
-[Reproduction guide](VQE_ZM/README.md) · [Table 3](VQE_ZM/results/figures/table3.pdf) · [Figure 4](VQE_ZM/results/figures/figure4.pdf) · [VQE results in Figure 5](VQE_ZM/results/figures/figure5_vqe.pdf) · [Supplementary Methods](VQE_ZM/docs/Supplementary_Methods.pdf)
+[Reproduction guide](VQE_ZM/README.md) · [Table 3](VQE_ZM/results/figures/table3.pdf) · [Figure 4](VQE_ZM/results/figures/figure4.pdf) · [VQE data for Figure 5](VQE_ZM/results/figures/figure5_vqe.pdf) · [Supplementary Methods](VQE_ZM/docs/Supplementary_Methods.pdf)
 
-How much does a strontium oxide (SrO) overlayer change the energy needed to stretch a cobalt–oxygen bond at a solid oxide electrolysis cell (SOEC) oxygen electrode? This repository contains the code, experimental records and reference results for the two four-qubit variational quantum eigensolver (VQE) examples in manuscript revision r34.
+How much does a strontium oxide (SrO) overlayer change the energy needed to stretch a cobalt–oxygen bond at a solid oxide electrolysis cell oxygen electrode? The two four-qubit variational quantum eigensolver (VQE) experiments in this repository test how accurately a quantum processor can resolve that difference.
 
-Both examples compare bare and SrO-covered films. The calculation moves the upper oxygen atom 0.360 Å along the surface normal and evaluates the energy change on each surface. **A positive contrast means that stretching costs less energy beneath SrO.** The displaced geometry has not been verified as a transition state. The contrast alone cannot establish a reaction barrier or predict a reduction in electrode area.
+Both experiments used Q58, Q64, Q59 and Q65 on the QuantumCTek processor `gd_qc1`. In each model the upper oxygen atom moves 0.360 Å along the surface normal. We subtract the stretching cost beneath SrO from the cost on the bare surface. **A positive difference means that the stretch costs less energy beneath SrO.** The displaced geometry has no verified saddle-point assignment. The model alone cannot establish a reaction barrier or predict a reduction in cell area.
 
-[![Figure 4. The two surface geometries, the three hardware runs for the eleven-orbital model, and readout calibration estimates for the two-orbital model.](VQE_ZM/results/figures/figure4.png)](VQE_ZM/results/figures/figure4.pdf)
+[![Figure 4. Local geometry and stretching-cost differences from the two processor experiments.](VQE_ZM/results/figures/figure4.png)](VQE_ZM/results/figures/figure4.pdf)
 
-## What the two experiments show
+## What the measurements show
 
-Each row uses its own complete active space configuration interaction (CASCI) reference. All values are bare minus SrO-covered stretching energies in meV.
+Each model has its own complete active space configuration interaction (CASCI) reference. All values below are in meV.
 
-| Experiment on four qubits | CASCI reference | Hardware estimate |
-| --- | ---: | --- |
-| [Example 1](VQE_ZM/example1/README.md) · 16 electrons in 11 spatial orbitals, projected classically onto four Krylov vectors | 61.148 | 60.767 averaged over three runs |
-| [Example 2](VQE_ZM/example2/README.md) · 2 electrons in 2 spatial orbitals | 70.433 | 45.211 raw, 75.927 with pre-run calibration, 66.531 with post-run calibration |
+| Experiment | CASCI | Measurement | 95% interval |
+|---|---:|---:|---:|
+| 1 · 16 electrons in 11 spatial orbitals, projected onto four Krylov vectors | 61.148 | 60.767, three-run mean | 60.731 to 60.802 |
+| 2 · 2 electrons in 2 orbitals | 70.433 | 45.211, raw counts | −79.826 to 170.247 |
 
-**Example 1.** The three runs shared a calibration period. Their 95% interval of 60.731–60.802 meV describes repeatability within that period. The stored gate angles differ from the nominal angles in 24 of 204 native-depth endpoint circuits. To find these records in the [discrepancy list](VQE_ZM/results/example1/qcis_discrepancies.csv), filter for `role = endpoint` and `fold = 1`. The offline analysis keeps the original measurements and evaluates the two angle sets separately without noise.
+**Example 1.** The three runs agreed closely within a single calibration cycle. Their mean was 0.381 meV below the full-model reference. For stretched SrO, 24 of the 204 final measurement circuits used first-pair preparation angles that differed from their labels. Noiseless evaluation gives 61.152 meV at the nominal angles and 61.048 meV with the recorded gates. The [comparison](VQE_ZM/results/example1_contrasts.csv) preserves the measured counts and reports both evaluations.
 
-**Example 2.** The three estimates use the same 48,000 final measurement shots. [All three 95% intervals](VQE_ZM/results/table3_intervals.csv) include zero. The measurements therefore leave the sign of the contrast unresolved at this confidence level.
+**Example 2.** The pre-run and post-run readout calibrations gave 75.927 and 66.531 meV from the same 48,000 final shots. [All three intervals](VQE_ZM/results/example2_intervals.csv) include zero, leaving the sign of the difference unresolved.
 
-## Reproduce the results
+## Reproduce the paper results
 
-Start at the repository root in a clean **Python 3.12** environment. Once the dependencies are installed, the analysis runs offline without a quantum cloud account.
+Download the repository using **Code → Download ZIP** or clone it with Git. From the repository root, run the following commands in a clean Python 3.12 environment.
 
 ```sh
 cd VQE_ZM
+python -B reproduce.py --verify-only
 python -m pip install -r requirements.txt
 python -B reproduce.py --out recomputed
 ```
 
-Use a new output directory for each run. Compare `recomputed/checks.json` with the [reference summary](VQE_ZM/results/checks.json) and inspect the plots in `recomputed/figures/`. The analysis checks 59 [Table 3 entries](VQE_ZM/results/table3_points.csv), six interval bounds and 38 [additional quantities](VQE_ZM/results/methods_checks.csv).
+The analysis runs offline after installation and requires no quantum cloud account. Use an empty output folder for each run. Compare `recomputed/checks.json` with the [reference summary](VQE_ZM/results/checks.json). The [full guide](VQE_ZM/README.md) covers Windows, Linux and macOS, including the optional classical optimisation from the original seed.
 
-- To verify the 1,524 files listed in [SHA256SUMS](VQE_ZM/SHA256SUMS), run `python -B reproduce.py --verify-only` from `VQE_ZM/`.
-- For a faster check, run `python -B reproduce.py --quick --out quick`. This recomputes point estimates and reuses the archived bootstrap limits.
-- For Windows PowerShell, Linux and macOS instructions, including an optional refit of the classical VQE states from the original seed, see the [full guide](VQE_ZM/README.md).
+## Explore the experimental record
 
-## Data and scope
+The self-contained [VQE_ZM directory](VQE_ZM/) covers the two VQE examples, Table 3, Figure 4, the VQE entries in Figure 5 and Supplementary Methods S1–S3. The 1,907 selected jobs contain 2,431,000 individual shots, including training, calibration and controls. The measurement totals used for the reported energies are smaller.
 
-The [VQE_ZM](VQE_ZM/) directory is self-contained. The default analysis rebuilds the models from the deposited structures and parameters, then processes the archived measurements from the `gd_qc1` processor. Example 1 replays the feedback selections from saved scores because the original search histograms are unavailable. The [evidence guide](VQE_ZM/docs/EVIDENCE.md) identifies which records support each manuscript result and which circuits were reconstructed.
+| To inspect | Open |
+|---|---|
+| Classical model, coordinates and solver checks | [Model guide](VQE_ZM/model/README.md) · [Projected energies](VQE_ZM/results/model/krylov.csv) |
+| Job selection, bit order and shot counts | [Data dictionary](VQE_ZM/docs/Data_Dictionary.md) · [Example 1](VQE_ZM/records/example1_jobs.csv) · [Example 2](VQE_ZM/records/example2_jobs.csv) |
+| Submitted, mapped and backend circuits | [Circuit index](VQE_ZM/records/circuit_index.csv) · [Gate counts and depths](VQE_ZM/results/circuit_resources.csv) |
+| Reported numbers and precision | [Table 3 point estimates](VQE_ZM/results/table3_points.csv) · [Interval limits](VQE_ZM/results/table3_intervals.csv) · [Device checks](VQE_ZM/results/device_checks.csv) |
 
-When reusing the data, please cite the accompanying article and credit the original slab structures as described in [Model and data provenance](VQE_ZM/model/README.md#model-and-data-provenance).
+Cloud jobs can wait in a shared queue, and the processor may be recalibrated at irregular intervals. We match counts to circuits by job ID and retain the calibration label for each acquisition.
+
+When using these results, please cite the accompanying article. The two source structures are from Siebenhofer and colleagues, [Materials Cloud Archive 2023.190](https://doi.org/10.24435/materialscloud:7k-h3), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [data provenance](VQE_ZM/model/README.md#model-and-data-provenance) for details.

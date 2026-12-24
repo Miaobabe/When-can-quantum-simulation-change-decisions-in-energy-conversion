@@ -1,0 +1,28 @@
+{
+  "contrasts_meV": {
+    "exact": 70.43292406534007,
+    "ideal": 51.41608232971251,
+    "raw": 45.210728914822695,
+    "pre": 75.92739259045089,
+    "post": 66.53090230287617,
+    "ideal_grid": 70.43282548086083
+  },
+  "raw_se_meV": 63.79407159731587,
+  "raw_interval_meV": [
+    -79.82565141591641,
+    170.2471092455618
+  ],
+  "final_shots": 48000,
+  "estimated_shots_at_13_16_meV": 1127950.6575965106,
+  "updates": 24,
+  "calibration_mean_total_variation": 0.0250625,
+  "assignment_by_qubit": {
+    "Q58": 0.9498437499999999,
+    "Q64": 0.9685937499999999,
+    "Q59": 0.9489687499999999,
+    "Q65": 0.97646875
+  },
+  "calibrated_interval_source": "joint_bootstrap_500",
+  "bootstrap_draws": 500,
+  "bootstrap_seed": 20261121
+}

@@ -1,23 +1,22 @@
-# Reproducing the two four-qubit VQE examples
+# When can quantum simulation change decisions in energy conversion?
 
-**When can quantum simulation change decisions in energy conversion?**  
-Companion data and code for manuscript r34 · Table 3, Figure 4, the VQE entries in Figure 5 and the associated methods
+**Data and code for two four-qubit experiments on cobalt–oxygen bond stretching**
 
-[Recomputed Table 3](results/figures/table3.pdf) · [Figure 4](results/figures/figure4.pdf) · [Figure 5, VQE entries](results/figures/figure5_vqe.pdf) · [Supplementary Methods](docs/Supplementary_Methods.pdf) · [Evidence and limitations](docs/EVIDENCE.md)
+[Supplementary Methods S1–S3](docs/Supplementary_Methods.pdf) · [Table 3](results/figures/table3.pdf) · [Figure 4](results/figures/figure4.pdf) · [VQE entries in Figure 5](results/figures/figure5_vqe.pdf) · [Data dictionary](docs/Data_Dictionary.md)
 
-The two calculations ask how much more it costs to stretch a Co–O bond on the bare film than beneath SrO. Both use four physical qubits on gd_qc1. Example 1 uses four vectors derived classically from an eleven-orbital, sixteen-electron Hamiltonian. Example 2 keeps two orbitals and two electrons. The upper oxygen displacement of 0.360 Å is prescribed. Its energy has no verified interpretation as a transition-state barrier.
+How much more energy does it take to stretch a cobalt–oxygen bond on a bare film than beneath an SrO overlayer? This deposit contains the experimental records, electronic models and offline analyses used for the two variational quantum eigensolver (VQE) examples in the accompanying manuscript. Both used Q58, Q64, Q59 and Q65 on the QuantumCTek processor `gd_qc1`.
 
-## Run the analysis
+The upper oxygen atom moves 0.360 Å along the surface normal. The reported contrast is the stretching cost on the bare surface minus that on the SrO-covered surface. Positive values imply a lower stretching cost beneath SrO within the specified model. The imposed displacement has no verified saddle-point assignment. Neither experiment establishes a reaction barrier, an area saving or a quantum advantage.
 
-Extract the entire archive to a short writable path. Open a terminal in the directory containing this README. The analysis runs offline after installation. It does not require platform credentials or submit cloud jobs.
+## Start here
 
-**Linux and macOS**
+Extract the entire ZIP and open a terminal in the folder containing this file. The integrity check uses only the Python standard library.
 
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -B reproduce.py --out recomputed
+```sh
+python -B reproduce.py --verify-only
 ```
+
+The full analysis uses **CPython 3.12**. No cloud account, hardware connection or access token is required. After the dependencies are installed the analysis runs offline. Use an empty output folder for each run.
 
 **Windows PowerShell**
 
@@ -27,47 +26,56 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -B reproduce.py --out recomputed
 ```
 
-The default run verifies checksums, rebuilds the electronic structure and CASCI references from coordinates and stored variational angles, replays angle selection and hardware measurements, resamples the endpoint histograms, checks the paper values and draws the figures. Use a new, empty output folder on each run. Reference results are already available under [results](results/).
+**Linux and macOS**
 
-After activating the environment, use `python -B reproduce.py --verify-only` for file integrity or `python -B reproduce.py --quick --out quick` to skip both bootstrap loops. Quick mode keeps the archived calibrated limits and labels their source. The default run takes longer because example 2 refits constrained distributions for each draw.
-
-## Repeat the original classical optimization
-
-For a full fit starting from the random seed, use a second Python 3.12 environment for the original optimizer. The historical numerical libraries affect the L-BFGS-B trajectory. The main environment uses the versions that recover the separate example 2 bootstrap stream. On Linux and macOS run the following from the same package root.
-
-```bash
-python3.12 -m venv .venv-fit
-.venv-fit/bin/python -m pip install -r model/requirements-fit.txt
-.venv/bin/python -B reproduce.py --fit-python .venv-fit/bin/python --workers 4 --out refitted
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -B reproduce.py --out recomputed
 ```
 
-On Windows use `py -3.12` to create the second environment and replace the two interpreter paths with `.\.venv-fit\Scripts\python.exe` and `.\.venv\Scripts\python.exe`. Use one worker to reduce concurrent memory use. The fresh fit checks 672 angles and 2,564 energy trace entries against four original solver files. The four fits reached the specified 640-iteration limit. The deposited checkpoints retain the actual status and gradients. [Model documentation](model/README.md) reports the sensitivity to numerical versions.
+Compare `recomputed/checks.json` with [the reference summary](results/checks.json). The report checks the 59 numerical entries and six confidence limits in Table 3 at the printed precision. It also checks 45 quantities in the Methods and supplement. The [device checks](results/device_checks.csv) cover a further 134 entries. Failed numerical or integrity checks stop execution. The results folder contains a complete reference run.
 
-## Check the results
+To shorten the run, add `--quick` and choose another output folder. This option recomputes all point estimates and the Example 1 intervals, and reads the two Example 2 calibrated interval pairs from the archived values. The default recomputes both pairs using 500 joint resamples. Use the pinned versions to reproduce the bootstrap streams.
 
-| Comparison | Result (meV) | Evidence |
-|---|---:|---|
-| Example 1, full-sector CASCI | 61.147929 | Rebuilt from the two slab structures |
-| Four-dimensional Krylov solution | 61.123845 | Lowest eigenvalue in each projected space |
-| Nominal final angles, noiseless | 61.152470 | Table 3 nominal-angle evaluation |
-| Stored instructions, noiseless | 61.048385 | Additional gate-level replay |
-| Mean of three hardware runs | 60.766554 | 408,000 native-depth shots plus separate calibrations |
-| Example 2, reduced-model CASCI | 70.432924 | Exact diagonalization |
-| Hardware-trained angles, noiseless | 51.416082 | Evaluation at full precision |
-| Raw, pre-run and post-run calibration | 45.210729, 75.927393, 66.530902 | Same 48,000 endpoint shots |
+## Where to find each result
 
-The geometry order is bare, bare stretched, SrO, SrO stretched. The reported difference in meV is 1,000 times the signed sum of the energies in eV with coefficients −1, +1, +1, −1. All calculations use unrounded values. The [point comparison](results/table3_points.csv) checks 59 entries at their printed precision. Five additional control rows identify the QCIS calculation. The [interval comparison](results/table3_intervals.csv) checks all six Table 3 limits. The [methods checks](results/methods_checks.csv) cover 38 additional quantities. [Numerical summary](results/checks.json) gives the differences and interval checks.
+| Manuscript item | Starting data | Analysis | Recomputed output |
+|---|---|---|---|
+| Equation (4), initial states and subspace projection | [Slab coordinates](model/sources/) and [saved fits](model/checkpoints/) | [Model and optional refit](model/README.md) | [Krylov sequence](results/model/krylov.csv) and [displacement scan](results/model/displacements.csv) |
+| Example 1 feedback and Equation (5) | [Job records](records/example1_jobs.csv) and [candidate scores](records/training_scores.csv) | [Example 1](analysis/analysis_one.py) | [Selections](results/example1_training.csv), [matrix elements](results/example1_eq5.csv) and [contrasts](results/example1_contrasts.csv) |
+| Example 1 intervals | [Final and calibration histograms](records/example1_jobs.csv) | [Bootstrap and Student interval](analysis/intervals_one.py) | [Confidence limits](results/example1_intervals.csv) |
+| Equation (6), training and readout | [Job records](records/example2_jobs.csv) and [model](records/two_orbital_model.json) | [Example 2](analysis/analysis_two.py) | [Updates](results/example2_updates.csv), [energies](results/example2_energies.csv) and [intervals](results/example2_intervals.csv) |
+| Page 15 simulation controls | [Local and cloud counts](records/simulator_training.csv) | [Simulator replay](analysis/controls.py) | [Selected angles and energies](results/simulator_controls.csv) |
+| Circuits, calibration and timing | [Shot streams](records/shots.csv), [circuit index](records/circuit_index.csv) and [device records](records/device_snapshots.csv) | [Record checks](analysis/verify_records.py) and [device checks](analysis/check_device.py) | [Gate counts and depths](results/circuit_resources.csv), [angle differences](results/angle_discrepancies.csv) and [device checks](results/device_checks.csv) |
+| Table 3 and figures | Recomputed quantities above | [Numerical comparison](analysis/report.py) and [plotting](analysis/figures.py) | [Point estimates](results/table3_points.csv), [intervals](results/table3_intervals.csv) and [figure files](results/figures/) |
 
-**Limits of reconstruction.** Example 1 has complete endpoint histograms and saved scores for the two feedback searches. The earlier search histograms are unavailable. The three endpoint runs retain 24 jobs in which the stored native gate angles differ from the labels. The measurement estimate combines preparations. No angle correction has been applied. Example 2 includes all 436 hardware histograms. Its native circuit files are reconstructions from the experimental settings. The original backend payloads and production job identifiers are unavailable. Both examples are offline analyses of previous acquisitions.
+The default run rebuilds the Hamiltonians and projected states from the coordinates and the 168 stored angles for each geometry. It solves the fixed-spin reference problem independently. A separate [historical fit environment](model/README.md#repeat-the-168-parameter-optimization) repeats the original classical optimisation from seed 19. The four original fits reached their iteration cap. Keeping the original angles in the default run preserves the model actually used for the processor measurements.
 
-## Where to look
+## Reading the comparisons
 
-| Component | Inputs and code | Main outputs |
-|---|---|---|
-| Geometry, Hamiltonian, classical VQE and CASCI | [model](model/README.md) | [Seed checks](results/model/seed_checks.csv), [Krylov sequence](results/model/krylov.csv), [displacements](results/model/displacements.csv) |
-| Example 1 selection and retraining | [training](training/README.md) | [95 candidate scores](results/training/training_candidates.csv), [15 selections](results/training/training_rounds.csv) |
-| Example 1 measurements | [example1](example1/README.md) | [Equation 5](results/example1/eq5_by_run.csv), [jobs](results/example1/jobs.csv), [interval check](results/example1/bootstrap_check.json) |
-| Example 2 measurements and simulations | [example2](example2/README.md) | [Updates](results/example2/updates.csv), [energy estimates](results/example2/energies.csv), [circuits](results/example2/circuits.csv), [bootstrap](results/example2/bootstrap.csv) |
-| Table and plot generation | [comparison](scripts/check_table3.py), [numerical checks](scripts/report.py), [graphics](scripts/figures.py) | [Source data for Figure 4](results/figure4bc.csv), [VQE source data for Figure 5](results/figure5_vqe.csv) |
+All entries below are contrasts in meV. Complete active space configuration interaction (CASCI) supplies an independent reference for each model.
 
-The supplied plotting routines redraw the VQE material from the computed values. The unrelated literature, battery and systems analyses in the article are outside the scope of this deposit. Cite the accompanying article and credit the two slab structures as detailed in [the data provenance](model/README.md#model-and-data-provenance).
+| Evaluation | Example 1 | Example 2 |
+|---|---:|---:|
+| CASCI within the specified model | 61.147929 | 70.432924 |
+| Noiseless calculation at the nominal or trained angles in Table 3 | 61.152470 | 51.416082 |
+| Noiseless replay of the recorded circuit settings | 61.048385 | 51.416082 |
+| Reported measurement | 60.766554, mean of three runs | 45.210729, raw counts |
+| 95% interval for that measurement | 60.730671 to 60.802437 | −79.825651 to 170.247109 |
+
+**Example 1.** The processor measured a four-dimensional projection of an 11-orbital, 16-electron model. The first-pair probes for stretched SrO used different preparation angles in 24 of 204 final measurement jobs. The two noiseless calculations above quantify the consequence for the estimator. No offset was applied to the measurements. The three runs shared one calibration cycle, so the Student interval describes repeatability within that cycle.
+
+**Example 2.** The model retains two electrons in two orbitals. The pre-run and post-run corrections give 75.927393 and 66.530902 meV. These exploratory analyses use the same 48,000 final shots. All three intervals include zero. The data leave the sign of the contrast unresolved.
+
+![Figure 4. Surface geometries and the measured and reference stretching-cost contrasts.](results/figures/figure4.png)
+
+## Cloud scheduling
+
+Cloud jobs may queue while the processor is shared, and recalibration can occur at irregular intervals. Use job identifiers to match measurements to circuits. The [device records](docs/Data_Dictionary.md#device-records-and-timing) describe the calibration labels and timestamp checks.
+
+## Scope and credit
+
+The deposit covers the two VQE examples, Table 3, Figure 4, the VQE quantities in Figure 5 and Supplementary Methods S1–S3. The figures are independently redrawn from the numerical outputs. Other energy-system and literature analyses in the article lie outside this deposit.
+
+The [data dictionary](docs/Data_Dictionary.md) gives job selection, bit order, units, resampling conventions and limitations. When reusing this work, cite the accompanying article. The two slab files were supplied by Siebenhofer and colleagues via [Materials Cloud Archive 2023.190](https://doi.org/10.24435/materialscloud:7k-h3) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [source attribution and model derivation](model/README.md#model-and-data-provenance).

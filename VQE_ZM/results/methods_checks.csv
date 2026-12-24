@@ -1,39 +1,46 @@
 quantity,computed,printed,unit,check
-Run 1 estimate,60.753148537400165,60.753,meV,pass
-Run 1 archived low,60.686648848014286,60.687,meV,pass
-Run 1 archived high,60.820163073105135,60.820,meV,pass
-Run 2 estimate,60.78185157260356,60.782,meV,pass
-Run 2 archived low,60.71344420409758,60.713,meV,pass
-Run 2 archived high,60.853173101071455,60.853,meV,pass
-Run 3 estimate,60.764661764156756,60.765,meV,pass
-Run 3 archived low,60.695727606480645,60.696,meV,pass
-Run 3 archived high,60.83459690939589,60.835,meV,pass
-Student low,60.73067116227199,60.731,meV,pass
-Student high,60.802436753834996,60.802,meV,pass
-Example 1 absolute error,0.3813748628415041,0.38,meV,pass
-Example 2 reduction shift,9.284995244444907,9.285,meV,pass
-Example 2 training shortfall,19.016841735618073,19.017,meV,pass
+Example 1 run_1 estimate,60.753148537,60.753,meV,pass
+Example 1 run_1 lower,60.686648848,60.687,meV,pass
+Example 1 run_1 upper,60.820163073,60.82,meV,pass
+Example 1 run_2 estimate,60.781851573,60.782,meV,pass
+Example 1 run_2 lower,60.713444204,60.713,meV,pass
+Example 1 run_2 upper,60.853173101,60.853,meV,pass
+Example 1 run_3 estimate,60.764661764,60.765,meV,pass
+Example 1 run_3 lower,60.695727606,60.696,meV,pass
+Example 1 run_3 upper,60.834596909,60.835,meV,pass
+Example 1 three_run_mean estimate,60.766553958,60.767,meV,pass
+Example 1 three_run_mean lower,60.730671162,60.731,meV,pass
+Example 1 three_run_mean upper,60.802436754,60.802,meV,pass
+Example 1 absolute error,0.3813748628367364,0.381,meV,pass
+Example 2 reduction shift,9.284995244446037,9.285,meV,pass
+Example 2 training shortfall,19.016841735627565,19.017,meV,pass
 Example 2 raw standard error,63.79407159731587,63.8,meV,pass
-Example 2 ideal_grid,70.43282548086876,70.433,meV,pass
-Example 2 local_ideal,70.05550999861325,70.06,meV,pass
-Example 2 cloud_ideal,70.72104418856634,70.72,meV,pass
-initial excess above projected minimum,0.6111175159198012,0.611,meV,pass
-retraining excess above projected minimum,0.039481971906951685,0.039,meV,pass
-Early contrast from archived scores,61.201628839372546,61.202,meV,pass
-Archived circuit replay,61.04838486417634,61.048,meV,pass
+S1 pre-retraining Bare,-23.525894733734244,-23.525895,eV,pass
+S1 pre-retraining Bare stretched,-22.91286959002084,-22.91287,eV,pass
+S1 pre-retraining SrO,-23.47820617137344,-23.478206,eV,pass
+S1 pre-retraining SrO stretched,-22.926382656499413,-22.926383,eV,pass
+S2 initial measured_meV,61.20162883937752,61.201629,meV,pass
+S2 initial nominal_meV,60.58083444011686,60.580834,meV,pass
+S2 initial recorded_gates_meV,61.920784986689625,61.920785,meV,pass
+S2 final measured_meV,60.7665539580573,60.766554,meV,pass
+S2 final nominal_meV,61.15246998412971,61.15247,meV,pass
+S2 final recorded_gates_meV,61.04838486418629,61.048385,meV,pass
+Nominal minus actual-gate replay,0.10408511994342007,0.104,meV,pass
+Actual-gate replay minus measurement,0.28183090613964623,0.282,meV,pass
+Nominal minus measurement,0.3859160260830663,0.386,meV,pass
+Nominal stretched SrO excess before,0.6111175159162485,0.611,meV,pass
+Nominal stretched SrO excess after,0.03948197190339897,0.039,meV,pass
 Three Krylov states,61.09100499812871,61.091,meV,pass
-Contrast at 0.358 A,60.990646152252026,60.991,meV,pass
+Contrast at 0.358 angstrom,60.990646152252026,60.991,meV,pass
 untreated bond length,1.8612342252745202,1.8612,angstrom,pass
 treated bond length,1.888198976228356,1.8882,angstrom,pass
-bare_ratio,53.86940474380905,53.9,percent,pass
-coated_ratio,54.295584391351944,54.3,percent,pass
-Example 1 Q58 correct assignment,94.83151041666667,94.83,percent,pass
-Example 1 Q64 correct assignment,96.94817708333333,96.95,percent,pass
-Example 1 Q59 correct assignment,91.29609375,91.30,percent,pass
-Example 1 Q65 correct assignment,97.60833333333335,97.61,percent,pass
-Example 2 Q58 correct assignment,94.984375,94.98,percent,pass
-Example 2 Q64 correct assignment,96.859375,96.86,percent,pass
-Example 2 Q59 correct assignment,94.89687500000001,94.90,percent,pass
-Example 2 Q65 correct assignment,97.646875,97.65,percent,pass
-raw_outside_unary_Z,49.5,49.50,percent,pass
-raw_outside_unary_all_settings,56.990686274509805,56.99,percent,pass
+Example 2 ideal search,70.43282548086083,70.433,meV,pass
+Example 2 local simulator,70.0555099986282,70.06,meV,pass
+Example 2 cloud simulator,70.72104418856284,70.72,meV,pass
+Calibration mean total variation,0.0250625,0.0251,fraction,pass
+S2 raw low95_meV,-79.82565141591641,-79.826,meV,pass
+S2 raw high95_meV,170.2471092455618,170.247,meV,pass
+S2 pre low95_meV,-62.39814019653122,-62.398,meV,pass
+S2 pre high95_meV,202.62182471661222,202.622,meV,pass
+S2 post low95_meV,-80.41671583244766,-80.417,meV,pass
+S2 post high95_meV,193.31867867803493,193.319,meV,pass

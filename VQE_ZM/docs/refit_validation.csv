@@ -1,0 +1,5 @@
+geometry,trace_points_compared,iterations,saved_iterations,max_abs_energy_delta_eV,max_abs_angle_delta_rad,final_energy_delta_eV
+untreated_IS,641,640,640,0.0,0.0,0.0
+untreated_TS,641,640,640,0.0,0.0,0.0
+treated_IS,641,640,640,0.0,0.0,0.0
+treated_TS,641,640,640,0.0,0.0,0.0

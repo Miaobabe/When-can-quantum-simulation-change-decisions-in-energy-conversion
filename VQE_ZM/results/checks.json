@@ -1,15 +1,20 @@
 {
   "table3_point_values": 59,
-  "table3_interval_endpoints_compared": 6,
-  "calibrated_intervals_source": "bootstrap rerun",
-  "other_numeric_checks": 38,
-  "example1_measured_vs_full_model_abs_meV": 0.3813748628415041,
-  "example1_mean_interval_halfwidth_meV": 0.03588279578150377,
-  "error_over_halfwidth": 10.628348614855938,
-  "example1_nominal_minus_stored_QCIS_meV": 0.1040851199431927,
-  "example1_stored_QCIS_minus_measured_meV": 0.281830906122849,
-  "example2_shots_multiplier": 23.49897203326064,
-  "example2_extrapolated_final_shots": 1127950.6575965106,
-  "example2_interval_endpoints_recomputed": 68,
-  "example1_max_bootstrap_endpoint_gap_meV": 0.002785244667066422
+  "table3_interval_limits": 6,
+  "methods_checks": 45,
+  "device_checks": 134,
+  "example1_exact_meV": 61.14792882089404,
+  "example1_measured_meV": 60.7665539580573,
+  "example1_nominal_meV": 61.15246998414037,
+  "example1_recorded_gates_meV": 61.04838486419695,
+  "example2_contrasts_meV": {
+    "exact": 70.43292406534007,
+    "ideal": 51.41608232971251,
+    "raw": 45.210728914822695,
+    "pre": 75.92739259045089,
+    "post": 66.53090230287617,
+    "ideal_grid": 70.43282548086083
+  },
+  "example2_calibrated_intervals": "joint_bootstrap_500",
+  "example2_estimated_final_shots_at_13_16_meV": 1127950.6575965106
 }
