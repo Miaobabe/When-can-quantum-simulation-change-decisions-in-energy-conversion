@@ -34,7 +34,7 @@ python3.12 -m venv .venv
 .venv/bin/python -B reproduce.py --out recomputed
 ```
 
-Compare `recomputed/checks.json` with [the reference summary](results/checks.json). The report checks the 59 numerical entries and six confidence limits in Table 3 at the printed precision. It also checks 45 quantities in the Methods and supplement. The [device checks](results/device_checks.csv) cover a further 134 entries. Failed numerical or integrity checks stop execution. The results folder contains a complete reference run.
+Compare `recomputed/checks.json` with [the reference summary](results/checks.json). The report checks the 59 numerical entries and six confidence limits in Table 3 at the printed precision. It also checks 45 quantities in the Methods and supplement. The [device checks](results/device_checks.csv) cover a further 133 entries. Failed numerical or integrity checks stop execution. The results folder contains a complete reference run.
 
 To shorten the run, add `--quick` and choose another output folder. This option recomputes all point estimates and the Example 1 intervals, and reads the two Example 2 calibrated interval pairs from the archived values. The default recomputes both pairs using 500 joint resamples. Use the pinned versions to reproduce the bootstrap streams.
 
@@ -47,7 +47,7 @@ To shorten the run, add `--quick` and choose another output folder. This option 
 | Example 1 intervals | [Final and calibration histograms](records/example1_jobs.csv) | [Bootstrap and Student interval](analysis/intervals_one.py) | [Confidence limits](results/example1_intervals.csv) |
 | Equation (6), training and readout | [Job records](records/example2_jobs.csv) and [model](records/two_orbital_model.json) | [Example 2](analysis/analysis_two.py) | [Updates](results/example2_updates.csv), [energies](results/example2_energies.csv) and [intervals](results/example2_intervals.csv) |
 | Page 15 simulation controls | [Local and cloud counts](records/simulator_training.csv) | [Simulator replay](analysis/controls.py) | [Selected angles and energies](results/simulator_controls.csv) |
-| Circuits, calibration and timing | [Shot streams](records/shots.csv), [circuit index](records/circuit_index.csv) and [device records](records/device_snapshots.csv) | [Record checks](analysis/verify_records.py) and [device checks](analysis/check_device.py) | [Gate counts and depths](results/circuit_resources.csv), [angle differences](results/angle_discrepancies.csv) and [device checks](results/device_checks.csv) |
+| Circuits and calibration | [Shot streams](records/shots.csv), [circuit index](records/circuit_index.csv) and [device records](records/device_snapshots.csv) | [Record checks](analysis/verify_records.py) and [device checks](analysis/check_device.py) | [Gate counts and depths](results/circuit_resources.csv), [angle differences](results/angle_discrepancies.csv) and [device checks](results/device_checks.csv) |
 | Table 3 and figures | Recomputed quantities above | [Numerical comparison](analysis/report.py) and [plotting](analysis/figures.py) | [Point estimates](results/table3_points.csv), [intervals](results/table3_intervals.csv) and [figure files](results/figures/) |
 
 The default run rebuilds the Hamiltonians and projected states from the coordinates and the 168 stored angles for each geometry. It solves the fixed-spin reference problem independently. A separate [historical fit environment](model/README.md#repeat-the-168-parameter-optimization) repeats the original classical optimisation from seed 19. The four original fits reached their iteration cap. Keeping the original angles in the default run preserves the model actually used for the processor measurements.
@@ -69,10 +69,6 @@ All entries below are contrasts in meV. Complete active space configuration inte
 **Example 2.** The model retains two electrons in two orbitals. The pre-run and post-run corrections give 75.927393 and 66.530902 meV. These exploratory analyses use the same 48,000 final shots. All three intervals include zero. The data leave the sign of the contrast unresolved.
 
 ![Figure 4. Surface geometries and the measured and reference stretching-cost contrasts.](results/figures/figure4.png)
-
-## Cloud scheduling
-
-Cloud jobs may queue while the processor is shared, and recalibration can occur at irregular intervals. Use job identifiers to match measurements to circuits. The [device records](docs/Data_Dictionary.md#device-records-and-timing) describe the calibration labels and timestamp checks.
 
 ## Scope and credit
 

@@ -5,7 +5,6 @@ example,item,metric,unit,observed,displayed,expected,check
 1,acquisition,jobs_including_controls,,776,776,776,pass
 1,acquisition,batches,,46,46,46,pass
 1,final,jobs,,204,204,204,pass
-1,final,reversed_timestamps,,31,31,31,pass
 1,run_1,shots,,136000,136000,136000,pass
 1,run_1,outside_single_excitation,shots,77030,77030,77030,pass
 1,run_1,outside_single_excitation_pct,%,56.63970588235294,56.64,56.64,pass

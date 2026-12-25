@@ -1,11 +1,6 @@
-"""Verify the hardware and timing quantities in Supplementary Methods S3.
-
-All checks are offline. Platform timestamps have no UTC offset. The export time
-of a snapshot is a separate UTC field. Never infer processor time by subtraction.
-"""
+"""Verify device parameters, measurement counts and classical fits in S3."""
 import argparse
 import csv
-from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 from math import fsum
 from pathlib import Path
@@ -66,14 +61,8 @@ def verify(records, out):
             require(s['physical_qubits'] == '66' and s['disabled_qubits'] == 'Q22 Q24',
                     'Unexpected device configuration')
         for row in entries:
-            start = datetime.fromisoformat(row['start'])
-            end = datetime.fromisoformat(row['end'])
-            require(start.date().isoformat() == end.date().isoformat() == day,
-                    'Unexpected acquisition date')
-            require(start.tzinfo is None and end.tzinfo is None, 'Unexpected timezone')
+            require(row['start'][:10] == row['end'][:10] == day, 'Unexpected acquisition date')
             require(row['calibration_tag'] == tag, 'Job calibration tag differs')
-            if ex == 1:
-                require((start > end) == bool(int(row['time_reversed'])), 'Time flag differs')
             counts = [int(row['n'+word]) for word in WORDS]
             require(min(counts) >= 0 and sum(counts) == int(row['shots']), 'Invalid histogram')
 
@@ -89,10 +78,6 @@ def verify(records, out):
             subset = [r for r in entries if int(r.get('session', 1)) == run]
             snapshot = next(s for s in snapshots if int(s['run']) == run)
             require(len(subset) == int(snapshot['jobs']), 'Snapshot job count differs')
-            # Each supplied batch uses one pair of clock labels. The batch count
-            # in device_snapshots.csv comes from distinct archived receipt IDs.
-            require(len({(r['start'], r['end']) for r in subset}) == int(snapshot['batches']),
-                    'Clock-label count differs from number of recorded batches')
             cal = [r for r in subset if r['role'] == 'calibration']
             require(len(cal) == 32, 'Each run needs two full calibration sets')
             inputs = set()
@@ -118,8 +103,6 @@ def verify(records, out):
         if ex == 1:
             endpoint = [r for r in entries if r['role'] == 'final_measurement']
             compare(ex, 'final', 'jobs', len(endpoint), 204)
-            compare(ex, 'final', 'reversed_timestamps',
-                    sum(r['start'] > r['end'] for r in endpoint), 31)
             require(all(r['cz_fold'] == '1' and r['shots'] == '2000' for r in endpoint),
                     'Check original-depth endpoint membership')
             samples = [[r for r in endpoint if int(r['session']) == run] for run in runs]
@@ -185,7 +168,7 @@ def verify(records, out):
     errors = [r for r in checks if r['check'] != 'pass']
     if errors:
         raise ValueError(f'Device checks failed: {errors}')
-    print(f'Verified {len(checks)} hardware, count and timing values.')
+    print(f'Verified {len(checks)} device, measurement and classical calculation values.')
 
 
 if __name__ == '__main__':

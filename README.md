@@ -45,6 +45,4 @@ The self-contained [VQE_ZM directory](VQE_ZM/) covers the two VQE examples, Tabl
 | Submitted, mapped and backend circuits | [Circuit index](VQE_ZM/records/circuit_index.csv) · [Gate counts and depths](VQE_ZM/results/circuit_resources.csv) |
 | Reported numbers and precision | [Table 3 point estimates](VQE_ZM/results/table3_points.csv) · [Interval limits](VQE_ZM/results/table3_intervals.csv) · [Device checks](VQE_ZM/results/device_checks.csv) |
 
-Cloud jobs can wait in a shared queue, and the processor may be recalibrated at irregular intervals. We match counts to circuits by job ID and retain the calibration label for each acquisition.
-
 When using these results, please cite the accompanying article. The two source structures are from Siebenhofer and colleagues, [Materials Cloud Archive 2023.190](https://doi.org/10.24435/materialscloud:7k-h3), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [data provenance](VQE_ZM/model/README.md#model-and-data-provenance) for details.

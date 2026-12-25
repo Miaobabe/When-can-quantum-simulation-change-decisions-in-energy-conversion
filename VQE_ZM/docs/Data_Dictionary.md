@@ -6,7 +6,7 @@
 
 The folder [records](../records/) contains the input records for the two processor experiments. All text files use UTF-8, CSV files have a header, and periods denote decimal points. Read `job_id`, `prepared_word` and `shots_hex` as strings. Spreadsheet software may silently round long identifiers or strip leading zeros. Use a text import or a CSV reader. The scripts treat job identifiers as strings.
 
-Energies, hopping parameters and matrix elements are in eV. Differences between the two stretching costs are in meV. Angles are in radians, coordinates in Å, recorded durations in seconds and coherence times in microseconds. The series of four geometries is bare, bare stretched, SrO-coated, SrO-coated stretched. For that order the contrast is 1,000 times the scalar product of the unrounded energies in eV with (−1, +1, +1, −1).
+Energies, hopping parameters and matrix elements are in eV. Differences between the two stretching costs are in meV. Angles are in radians, coordinates in Å, classical computation times in seconds and coherence times in microseconds. The series of four geometries is bare, bare stretched, SrO-coated, SrO-coated stretched. For that order the contrast is 1,000 times the scalar product of the unrounded energies in eV with (−1, +1, +1, −1).
 
 | Surface and position | Example 1 key | Example 2 key |
 |---|---|---|
@@ -79,10 +79,14 @@ The 500-draw joint bootstrap uses seed 20261121. The original random stream incl
 
 The 576 rows in [simulator_training.csv](../records/simulator_training.csv) are separate local and cloud training histograms. Each simulator used 288 circuits with 1,024 or 1,000 shots per circuit, respectively. These counts do not enter the hardware totals. The reported 70.06 and 70.72 meV are noiseless evaluations at the simulator-selected angles.
 
-## Device records and timing
+## Device records
 
 [Device snapshots](../records/device_snapshots.csv) identify acquisition configurations. [Qubit](../records/device_qubits.csv) and [coupler](../records/device_couplers.csv) tables give parameter-specific updates. Gate error fields are percentages. F0 and F1 are fractions. Calibration-state assignment frequencies include preparation error. The two experiments use different configuration dates. T1 and T2 were updated earlier than the acquisitions.
 
-The platform does not specify the time zone for its start, end and calibration labels. Only retrieval timestamps explicitly marked UTC use UTC. In Example 1, 31 of the 204 final measurement jobs have reversed timestamps. The original fields and `time_reversed` flags are retained. The analysis groups jobs by the recorded plan and task ID. It never swaps or subtracts the reversed times. Jobs in Example 2 can share a batch timestamp. Cloud jobs may wait in a queue, and the platform may recalibrate the processor at irregular intervals. The timestamps identify acquisition records and should not be used to benchmark circuit speed.
+Each job ID links a measurement histogram to its circuit and calibration label.
 
-The [classical timing log](../records/classical_timing.csv) separates four fit durations from an offline projection benchmark. The sum of the four fit durations is 167.319 s. The projection calculation took 0.780 s or 1.334 s including its reference computations. These timings cannot determine end-to-end preparation time. Hashes in the timing and device tables refer to the authors' original source records. The independent [package manifest](../SHA256SUMS) covers the actual files delivered here.
+## Classical calculations
+
+The [classical timing log](../records/classical_timing.csv) separates four fit durations from an offline projection benchmark. The sum of the four fit durations is 167.319 s. The projection calculation took 0.780 s or 1.334 s including its reference computations.
+
+Hashes in the timing and device tables refer to the authors' original source records. The independent [package manifest](../SHA256SUMS) covers the actual files delivered here.

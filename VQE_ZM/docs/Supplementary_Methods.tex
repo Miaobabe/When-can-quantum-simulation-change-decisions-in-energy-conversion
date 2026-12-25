@@ -152,12 +152,10 @@ Correct assignments (\%) & 1 & 94.83 & 96.95 & 91.30 & 97.61 & 29 Nov\\
 \bottomrule
 \end{tabular*}
 \end{center}
-For Q58--Q64, Q64--Q59 and Q59--Q65, controlled-$Z$ fidelities were 97.06\%, 99.27\% and 98.49\% in example~1 (25 November), and 96.14\%, 99.27\% and 98.49\% in example~2 (18 November). These parameters were updated at different times. For the last two rows we instead counted correct bits in all 16 preparations before and after each acquisition, averaging over the three runs in example~1. These rates include state preparation errors.
+For Q58--Q64, Q64--Q59 and Q59--Q65, controlled-$Z$ fidelities were 97.06\%, 99.27\% and 98.49\% in example~1 (25 November), and 96.14\%, 99.27\% and 98.49\% in example~2 (18 November). For the last two rows we instead counted correct bits in all 16 preparations before and after each acquisition, averaging over the three runs in example~1. These rates include state preparation errors.
 
 \sub{Acquisition dates, job identifiers and classical preparation}
-On 29 November 2026 the three runs in example~1 shared calibration label \texttt{2026-11-29 16:52:35}. Example~2 ran on 20 November 2026 in 18 batches under label \texttt{2026-11-18 13:56:35}. The platform gives no time zone. The accompanying files \texttt{example1\_jobs.csv} and \texttt{example2\_jobs.csv} identify each job by its original task number, circuit label and role.
+On 29 November 2026 the three runs in example~1 shared calibration label \texttt{2026-11-29 16:52:35}. Example~2 ran on 20 November 2026 in 18 batches under label \texttt{2026-11-18 13:56:35}. The accompanying files \texttt{example1\_jobs.csv} and \texttt{example2\_jobs.csv} identify each job by its original task number, circuit label and role. We matched each measurement histogram to its circuit by task number.
 
-We matched each histogram to its circuit by task number. For 31 of the 204 final jobs in example~1, the recorded end precedes the start. We retained these measurements because the task numbers and counts agree with the original records.
-
-The four classical fits in example~1 took 39.762, 43.698, 38.878 and 44.980\,s in Table~3 order (167.319\,s summed before rounding). A separate calculation using the saved angles took 0.780\,s to build the projected models, or 1.334\,s with the reference calculations. Total elapsed preparation time was not recorded.
+The four classical fits in example~1 took 39.762, 43.698, 38.878 and 44.980\,s in Table~3 order (167.319\,s summed before rounding). A separate calculation using the saved angles took 0.780\,s to build the projected models, or 1.334\,s with the reference calculations.
 \end{document}

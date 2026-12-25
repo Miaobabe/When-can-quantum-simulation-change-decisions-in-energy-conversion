@@ -2,7 +2,7 @@
   "table3_point_values": 59,
   "table3_interval_limits": 6,
   "methods_checks": 45,
-  "device_checks": 134,
+  "device_checks": 133,
   "example1_exact_meV": 61.14792882089404,
   "example1_measured_meV": 60.7665539580573,
   "example1_nominal_meV": 61.15246998414037,
